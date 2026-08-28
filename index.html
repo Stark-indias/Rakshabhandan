@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<title>For My Lil Sis 🧿</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+
+    --bg:#08070d;
+
+    --card:rgba(255,255,255,.07);
+
+    --border:rgba(255,255,255,.12);
+
+    --text:#ffffff;
+
+    --muted:#aaa7b5;
+
+    --pink:#ff5fa2;
+
+    --gold:#ffd166;
+
+    --purple:#9b7bff;
+
+    --cyan:#66e6ff;
+
+    --shadow:
+        0 20px 70px rgba(0,0,0,.45);
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+
+    box-sizing:border-box;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+
+html,
+body{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+body{
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,95,162,.14),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(155,123,255,.13),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(255,209,102,.09),
+            transparent 35%
+        ),
+
+        var(--bg);
+
+    color:var(--text);
+
+    font-family:"DM Sans",sans-serif;
+
+    overflow:hidden;
+
+}
+
+
+/* =========================================================
+   STAR BACKGROUND
+========================================================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.55) 1px,
+            transparent 1px
+        );
+
+    background-size:70px 70px;
+
+    opacity:.12;
+
+    animation:stars 20s linear infinite;
+
+}
+
+
+@keyframes stars{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-70px);
+
+    }
+
+}
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+.page{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100vh;
+
+    min-height:100vh;
+
+    padding:120px 6% 100px;
+
+    display:none;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+}
+
+
+.page.active{
+
+    display:flex;
+
+    flex-direction:column;
+
+    animation:pageIn .65s ease forwards;
+
+}
+
+
+@keyframes pageIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+.page.back-animation{
+
+    animation:
+        pageBack .65s ease forwards;
+
+}
+
+
+@keyframes pageBack{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav{
+
+    position:fixed;
+
+    top:18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(1080px,92%);
+
+    z-index:1000;
+
+    padding:13px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    background:rgba(10,9,16,.72);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:var(--shadow);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+.logo{
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+}
+
+
+.logo span{
+
+    color:var(--pink);
+
+}
+
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+
+.page-indicator{
+
+    font-family:"JetBrains Mono";
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    color:var(--muted);
+
+}
+
+
+.menu-button{
+
+    border:1px solid var(--border);
+
+    background:rgba(255,255,255,.05);
+
+    color:#aaa;
+
+    border-radius:10px;
+
+    padding:7px 10px;
+
+    cursor:pointer;
+
+    display:none;
+
+}
+
+
+/* =========================================================
+   NAV DROPDOWN
+========================================================= */
+
+.page-menu{
+
+    position:fixed;
+
+    z-index:999;
+
+    top:82px;
+
+    right:4%;
+
+    width:210px;
+
+    padding:10px;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    background:rgba(12,11,18,.94);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:var(--shadow);
+
+    display:none;
+
+}
+
+
+.page-menu.open{
+
+    display:block;
+
+    animation:menuIn .25s ease;
+
+}
+
+
+@keyframes menuIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+.page-menu button{
+
+    width:100%;
+
+    text-align:left;
+
+    border:0;
+
+    background:none;
+
+    color:#aaa;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+
+.page-menu button:hover{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+
+/* =========================================================
+   COMMON
+========================================================= */
+
+.content{
+
+    width:min(1050px,100%);
+
+    margin:auto;
+
+}
+
+
+.eyebrow{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    margin-bottom:16px;
+
+}
+
+
+h1{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(48px,8vw,88px);
+
+    line-height:.95;
+
+    letter-spacing:-2px;
+
+}
+
+
+h1 span{
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--pink),
+            var(--gold),
+            var(--purple)
+        );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+p{
+
+    color:var(--muted);
+
+}
+
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    border:1px solid var(--border);
+
+    background:var(--card);
+
+    color:white;
+
+    padding:13px 20px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    backdrop-filter:blur(12px);
+
+    text-decoration:none;
+
+}
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    border-color:
+        rgba(255,255,255,.3);
+
+}
+
+
+.btn.primary{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--pink),
+            #9b5cff
+        );
+
+    border:none;
+
+    box-shadow:
+
+        0 10px 30px
+        rgba(255,95,162,.25);
+
+}
+
+
+.navigation{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:40px;
+
+}
+
+
+.navigation .right{
+
+    margin-left:auto;
+
+}
+
+
+/* =========================================================
+   HOME PAGE
+========================================================= */
+
+#home{
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+}
+
+
+.hero-content{
+
+    width:min(800px,100%);
+
+    margin:auto;
+
+}
+
+
+.rakhi-orb{
+
+    width:125px;
+
+    height:125px;
+
+    margin:0 auto 28px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:55px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #fff2b5 0 8%,
+            #ffb84d 9% 20%,
+            #ff5fa2 21% 35%,
+            #9b7bff 36% 60%,
+            transparent 61%
+        );
+
+    box-shadow:
+
+        0 0 40px
+        rgba(255,95,162,.35),
+
+        0 0 90px
+        rgba(155,123,255,.2);
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:
+            translateY(0)
+            rotate(0);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-12px)
+            rotate(4deg);
+
+    }
+
+}
+
+
+.hero-content > p{
+
+    max-width:650px;
+
+    margin:25px auto 0;
+
+    line-height:1.8;
+
+    font-size:16px;
+
+}
+
+
+.hero-buttons{
+
+    margin-top:32px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.home-hint{
+
+    margin-top:45px;
+
+    font-family:"JetBrains Mono";
+
+    font-size:10px;
+
+    color:#666;
+
+    letter-spacing:1px;
+
+}
+
+
+.home-hint span{
+
+    color:var(--pink);
+
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.section-title{
+
+    text-align:center;
+
+    margin:auto auto 40px;
+
+}
+
+
+.section-title p{
+
+    max-width:600px;
+
+    margin:18px auto 0;
+
+    line-height:1.7;
+
+}
+
+
+/* =========================================================
+   LETTER PAGE
+========================================================= */
+
+#letter .content{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+.letter{
+
+    width:min(820px,100%);
+
+    margin:auto;
+
+    padding:42px;
+
+    border-radius:28px;
+
+    border:1px solid var(--border);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.035)
+        );
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.letter::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,95,162,.12);
+
+    filter:blur(55px);
+
+    right:-100px;
+
+    top:-110px;
+
+}
+
+
+.letter-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-family:"JetBrains Mono";
+
+    color:#666;
+
+    font-size:10px;
+
+    margin-bottom:32px;
+
+}
+
+
+.letter h2{
+
+    position:relative;
+
+    font-family:"Playfair Display",serif;
+
+    font-size:34px;
+
+    margin-bottom:25px;
+
+}
+
+
+.letter p{
+
+    position:relative;
+
+    line-height:1.9;
+
+    margin-bottom:17px;
+
+    color:#d6d3dc;
+
+}
+
+
+.signature{
+
+    position:relative;
+
+    margin-top:28px;
+
+    color:var(--gold);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:24px;
+
+    font-style:italic;
+
+}
+
+
+/* =========================================================
+   AWARDS PAGE
+========================================================= */
+
+.awards{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+
+.award{
+
+    min-height:240px;
+
+    text-align:center;
+
+    padding:28px 15px;
+
+    border-radius:22px;
+
+    border:1px solid var(--border);
+
+    background:var(--card);
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+
+.award:hover{
+
+    transform:translateY(-7px);
+
+    background:
+        rgba(255,255,255,.1);
+
+}
+
+
+.award-number{
+
+    position:absolute;
+
+    top:15px;
+
+    right:18px;
+
+    color:#555;
+
+    font-family:"JetBrains Mono";
+
+    font-size:10px;
+
+}
+
+
+.award .emoji{
+
+    font-size:43px;
+
+    margin:25px 0 14px;
+
+}
+
+
+.award h3{
+
+    font-size:16px;
+
+}
+
+
+.award p{
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    line-height:1.5;
+
+}
+
+
+.award.special{
+
+    border-color:
+        rgba(255,209,102,.35);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,209,102,.1),
+            rgba(255,95,162,.05)
+        );
+
+}
+
+
+.verdict{
+
+    text-align:center;
+
+    margin-top:30px;
+
+    color:#777;
+
+    font-size:12px;
+
+}
+
+
+.verdict strong{
+
+    color:white;
+
+}
+
+
+/* =========================================================
+   GIFT PAGE
+========================================================= */
+
+#gift .content{
+
+    text-align:center;
+
+}
+
+
+.gift-container{
+
+    width:min(700px,100%);
+
+    min-height:420px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    border:1px solid var(--border);
+
+    background:var(--card);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+.gift{
+
+    border:none;
+
+    background:none;
+
+    font-size:110px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    animation:giftFloat 2s ease-in-out infinite;
+
+}
+
+
+.gift:hover{
+
+    transform:
+        scale(1.08)
+        rotate(-4deg);
+
+}
+
+
+@keyframes giftFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-9px);
+
+    }
+
+}
+
+
+.tap-text{
+
+    margin-top:12px;
+
+    font-family:"JetBrains Mono";
+
+    color:#666;
+
+    letter-spacing:2px;
+
+    font-size:9px;
+
+}
+
+
+.gift-message{
+
+    display:none;
+
+    max-width:520px;
+
+    animation:pop .5s ease;
+
+}
+
+
+.gift-message.show{
+
+    display:block;
+
+}
+
+
+.gift-message .symbol{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+
+.gift-message h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:40px;
+
+    color:var(--gold);
+
+    margin-bottom:15px;
+
+}
+
+
+.gift-message p{
+
+    line-height:1.8;
+
+    margin-bottom:12px;
+
+}
+
+
+.gift-message .btn{
+
+    margin-top:15px;
+
+}
+
+
+@keyframes pop{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   SECRET PAGE
+========================================================= */
+
+#secret .content{
+
+    text-align:center;
+
+}
+
+
+.secret-box{
+
+    width:min(620px,100%);
+
+    margin:auto;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background:#0d0c13;
+
+    box-shadow:var(--shadow);
+
+    text-align:left;
+
+}
+
+
+.terminal-top{
+
+    height:40px;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:0 14px;
+
+}
+
+
+.terminal-top span{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#555;
+
+}
+
+
+.terminal-top b{
+
+    margin-left:auto;
+
+    color:#666;
+
+    font:10px "JetBrains Mono";
+
+}
+
+
+.terminal-body{
+
+    padding:30px;
+
+    font-family:"JetBrains Mono";
+
+}
+
+
+.terminal-line{
+
+    color:#777;
+
+    font-size:12px;
+
+    line-height:1.8;
+
+}
+
+
+.terminal-line strong{
+
+    color:var(--gold);
+
+    font-weight:400;
+
+}
+
+
+.secret-input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin:20px 0 10px;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+    background:rgba(0,0,0,.3);
+
+    color:white;
+
+    outline:none;
+
+}
+
+
+.secret-input:focus{
+
+    border-color:var(--pink);
+
+}
+
+
+.secret-result{
+
+    min-height:30px;
+
+    margin-top:18px;
+
+    color:var(--gold);
+
+    line-height:1.6;
+
+    font-size:12px;
+
+}
+
+
+.final-message{
+
+    display:none;
+
+    text-align:center;
+
+    max-width:700px;
+
+    margin:35px auto 0;
+
+    animation:finalReveal .8s ease;
+
+}
+
+
+.final-message.show{
+
+    display:block;
+
+}
+
+
+.final-symbol{
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+}
+
+
+.final-message h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(40px,7vw,65px);
+
+    line-height:1;
+
+    margin:15px 0;
+
+}
+
+
+.final-message p{
+
+    max-width:500px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+}
+
+
+.final-heart{
+
+    color:var(--pink);
+
+    font-size:45px;
+
+    margin:20px;
+
+}
+
+
+.final-signature{
+
+    color:var(--gold);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:22px;
+
+    font-style:italic;
+
+}
+
+
+@keyframes finalReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+.confetti{
+
+    position:fixed;
+
+    width:8px;
+
+    height:14px;
+
+    z-index:5000;
+
+    pointer-events:none;
+
+    animation:
+        fall 3s linear forwards;
+
+}
+
+
+@keyframes fall{
+
+    from{
+
+        transform:
+            translateY(-20px)
+            rotate(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =========================================================
+   PAGE DOTS
+========================================================= */
+
+.page-dots{
+
+    position:fixed;
+
+    bottom:22px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:900;
+
+    display:flex;
+
+    gap:7px;
+
+    padding:9px 13px;
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    background:rgba(10,9,16,.78);
+
+    backdrop-filter:blur(15px);
+
+}
+
+
+.dot{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:#444;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+
+.dot.active{
+
+    background:var(--pink);
+
+    box-shadow:
+        0 0 10px
+        rgba(255,95,162,.6);
+
+    transform:scale(1.25);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:800px){
+
+    .page{
+
+        padding:
+            110px
+            5%
+            90px;
+
+    }
+
+
+    .awards{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .letter{
+
+        padding:30px 22px;
+
+    }
+
+
+    .menu-button{
+
+        display:block;
+
+    }
+
+}
+
+
+@media(min-width:801px){
+
+    .page-menu{
+
+        display:none!important;
+
+    }
+
+}
+
+
+@media(max-width:520px){
+
+    h1{
+
+        font-size:
+            clamp(43px,13vw,65px);
+
+    }
+
+
+    .rakhi-orb{
+
+        width:100px;
+
+        height:100px;
+
+        font-size:43px;
+
+    }
+
+
+    .hero-content > p{
+
+        font-size:14px;
+
+    }
+
+
+    .awards{
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap:10px;
+
+    }
+
+
+    .award{
+
+        min-height:210px;
+
+        padding:20px 10px;
+
+    }
+
+
+    .award .emoji{
+
+        font-size:34px;
+
+    }
+
+
+    .gift{
+
+        font-size:80px;
+
+    }
+
+
+    .gift-container{
+
+        min-height:360px;
+
+        padding:20px;
+
+    }
+
+
+    .terminal-body{
+
+        padding:22px;
+
+    }
+
+
+    .nav-right{
+
+        gap:8px;
+
+    }
+
+
+    .page-indicator{
+
+        font-size:8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAV
+========================================================= -->
+
+<nav>
+
+    <button
+        class="logo"
+        onclick="goToPage('home')"
+    >
+
+        FOR MY
+        <span>LIL SIS 🧿</span>
+
+    </button>
+
+
+    <div class="nav-right">
+
+        <div
+            class="page-indicator"
+            id="pageIndicator"
+        >
+            HOME
+        </div>
+
+
+        <button
+            class="menu-button"
+            onclick="toggleMenu()"
+        >
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     PAGE MENU
+========================================================= -->
+
+<div
+    class="page-menu"
+    id="pageMenu"
+>
+
+    <button onclick="goToPage('home')">
+        🏠 Home
+    </button>
+
+    <button onclick="goToPage('letter')">
+        💌 Letter
+    </button>
+
+    <button onclick="goToPage('awards')">
+        🏆 Sister Awards
+    </button>
+
+    <button onclick="goToPage('gift')">
+        🎁 Gift
+    </button>
+
+    <button onclick="goToPage('secret')">
+        🔐 Secret
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     HOME PAGE
+========================================================= -->
+
+<section
+    class="page active"
+    id="home"
+>
+
+    <div class="hero-content">
+
+        <div class="rakhi-orb">
+            🪷
+        </div>
+
+
+        <div class="eyebrow">
+            RAKSHA BANDHAN • 2026
+        </div>
+
+
+        <h1>
+
+            For my<br>
+
+            <span>
+                chudail jaisi bhn.
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            You're far away, but that doesn't really change anything.
+            You're still my lil sis, still annoying, still important,
+            and unfortunately for you... you're stuck with me.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn primary"
+                onclick="goToPage('letter')"
+            >
+
+                Read your letter 💌
+
+            </button>
+
+
+            <button
+                class="btn"
+                onclick="goToPage('gift')"
+            >
+
+                There's a gift 👀
+
+            </button>
+
+        </div>
+
+
+        <div class="home-hint">
+
+            <span>01</span>
+            &nbsp; this is only the beginning.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LETTER PAGE
+========================================================= -->
+
+<section
+    class="page"
+    id="letter"
+>
+
+    <div class="content">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                CHAPTER 01
+            </div>
+
+
+            <h1>
+
+                A letter<br>
+
+                <span>
+                    for you.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                The part where your annoying brother
+                becomes slightly sentimental.
+
+            </p>
+
+        </div>
+
+
+        <div class="letter">
+
+            <div class="letter-header">
+
+                <span>
+                    MESSAGE_001
+                </span>
+
+                <span>
+                    ♥
+                </span>
+
+            </div>
+
+
+<h2>
+    Kuttiiii, 🥹🧿
+</h2>
+
+
+<p>
+
+    Happy Raksha Bandhan yrrr. 🪢❤️ ha I know ki we're not always in the same place, but honestly, it doesn't change
+    how important you are to me. 🫶🏻✨
+
+</p>
+
+
+<p>
+
+    Somehow, you became such a permanent part of my life without me even
+    getting a choice in the matter. 😂💗 You've annoyed me, argued with me,
+    made me laugh at the most random things, and tested my patience
+    approximately 700,000 times 😭😂  but I still wouldn't trade you for
+    anyone. 😝😂
+
+</p>
+
+
+<p>
+
+    I hope you always know that no matter how far apart we are,
+    you've always got someone in your corner. 🫂❤️ Whenever you need someone
+    to listen, support you, or just annoy you back, your brother is right here.
+    😌🤝
+
+</p>
+
+
+<p>
+
+    aur haa yeh mat sochna ki maine yeh specially tere liye banaya hai bore hora tha bana dii... 
+    Happyy rakhii behenn🥀💕
+
+</p>
+
+
+<p>
+
+     And unfortunately for you... you're stuck with your annoying brother
+    forever. 😭😂❤️ No refunds, no exchanges, no escape. 🤝🪢
+
+</p>
+
+     Love you yrr❤️🥰
+<p>
+
+   
+
+</p>
+
+
+<div class="signature">
+
+    — Tera bhaii.. ❤️🧿
+
+</div>
+
+
+
+        <div class="navigation">
+
+            <button
+                class="btn"
+                onclick="goToPage('home',true)"
+            >
+                ← Back
+            </button>
+
+
+            <button
+                class="btn primary right"
+                onclick="goToPage('awards')"
+            >
+                See the evidence 🏆 →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     AWARDS PAGE
+========================================================= -->
+
+<section
+    class="page"
+    id="awards"
+>
+
+    <div class="content">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                CHAPTER 02
+            </div>
+
+
+            <h1>
+
+                The Sister<br>
+
+                <span>
+                    Awards 🏆
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                After extensive scientific research
+                conducted by your brother.
+
+            </p>
+
+        </div>
+
+
+        <div class="awards">
+
+
+            <div class="award">
+
+                <div class="award-number">
+                    01
+                </div>
+
+                <div class="emoji">
+                    🥇
+                </div>
+
+                <h3>
+                    Most Annoying
+                </h3>
+
+                <p>
+                    Unbeatable.
+                    Historic performance.
+                </p>
+
+            </div>
+
+
+            <div class="award">
+
+                <div class="award-number">
+                    02
+                </div>
+
+                <div class="emoji">
+                    😂
+                </div>
+
+                <h3>
+                    Funniest Human
+                </h3>
+
+                <p>
+                    Usually accidentally.
+                </p>
+
+            </div>
+
+
+            <div class="award">
+
+                <div class="award-number">
+                    03
+                </div>
+
+                <div class="emoji">
+                    🧠
+                </div>
+
+                <h3>
+                    Professional Overthinker
+                </h3>
+
+                <p>
+                    Olympic-level analysis.
+                </p>
+
+            </div>
+
+
+            <div class="award special">
+
+                <div class="award-number">
+                    04
+                </div>
+
+                <div class="emoji">
+                    ❤️
+                </div>
+
+                <h3>
+                    Best Lil Sis
+                </h3>
+
+                <p>
+                    Fine.
+                    You earned this one.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="verdict">
+
+            Verdict:
+            <strong>
+                You're impossible to replace.
+            </strong>
+
+        </div>
+
+
+        <div class="navigation">
+
+            <button
+                class="btn"
+                onclick="goToPage('letter',true)"
+            >
+                ← Back
+            </button>
+
+
+            <button
+                class="btn primary right"
+                onclick="goToPage('gift')"
+            >
+                There's a gift 🎁 →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GIFT PAGE
+========================================================= -->
+
+<section
+    class="page"
+    id="gift"
+>
+
+    <div class="content">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                CHAPTER 03
+            </div>
+
+
+            <h1>
+
+                There's something<br>
+
+                <span>
+                    here for you 🎁
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Go on.
+                You know you want to click it.
+
+            </p>
+
+        </div>
+
+
+        <div class="gift-container">
+
+
+            <button
+                class="gift"
+                id="giftButton"
+                onclick="openGift()"
+            >
+                🎁
+            </button>
+
+
+            <div
+                class="tap-text"
+                id="tapText"
+            >
+                TAP THE GIFT
+            </div>
+
+
+            <div
+                class="gift-message"
+                id="giftMessage"
+            >
+
+                <div class="symbol">
+                    ✨
+                </div>
+
+
+                <h2>
+                    You found it.
+                </h2>
+
+
+                <p>
+
+                    toh bhn mai gift toh bhej nai sakta isko ek gift samjh le mere taraf see
+
+                </p>
+
+
+               
+
+                <button
+                    class="btn primary"
+                    onclick="goToPage('secret')"
+                >
+
+                    One last thing ✨ →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="navigation">
+
+            <button
+                class="btn"
+                onclick="goToPage('awards',true)"
+            >
+                ← Back
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SECRET PAGE
+========================================================= -->
+
+<section
+    class="page"
+    id="secret"
+>
+
+    <div class="content">
+
+        <div class="section-title">
+
+            <div class="eyebrow">
+                FINAL LEVEL
+            </div>
+
+
+            <h1>
+
+                One last<br>
+
+                <span>
+                    thing. 🔐
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                soch mai tujhe kya bulata hu
+
+            </p>
+
+        </div>
+
+
+        <div class="secret-box">
+
+
+            <div class="terminal-top">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                <b>
+                    SIS_OS
+                </b>
+
+            </div>
+
+
+            <div class="terminal-body">
+
+                <p class="terminal-line">
+                    > identity_check initiated...
+                </p>
+
+
+                <p class="terminal-line">
+                    > searching for sibling...
+                </p>
+
+
+                <p class="terminal-line">
+                    > Enter the secret word.
+                </p>
+
+
+                <input
+                    id="secretInput"
+                    class="secret-input"
+                    type="text"
+                    placeholder="something i love to call you.."
+                    autocomplete="off"
+                >
+
+
+                <button
+                    class="btn primary"
+                    onclick="checkSecret()"
+                >
+                    UNLOCK
+                </button>
+
+
+                <div
+                    class="secret-result"
+                    id="secretResult"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="final-message"
+            id="finalMessage"
+        >
+
+            <div class="final-symbol">
+                🧿
+            </div>
+
+
+            <div class="eyebrow">
+                ACCESS GRANTED
+            </div>
+
+
+            <h2>
+                You're stuck<br>
+                with me forever.
+            </h2>
+
+
+            <p>
+
+                Distance doesn't change family.
+                And no matter where life takes us,
+                you're still my lil sis.
+
+            </p>
+
+
+            <div class="final-heart">
+                ❤️
+            </div>
+
+
+            <div class="final-signature">
+                Happy Raksha Bandhan suar kahi ki.
+            </div>
+
+        </div>
+
+
+        <div class="navigation">
+
+            <button
+                class="btn"
+                onclick="goToPage('gift',true)"
+            >
+                ← Back
+            </button>
+
+
+            <button
+                class="btn"
+                onclick="goToPage('home')"
+            >
+                Start again ↻
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE DOTS
+========================================================= -->
+
+<div class="page-dots">
+
+    <div
+        class="dot active"
+        onclick="goToPage('home')"
+    ></div>
+
+    <div
+        class="dot"
+        onclick="goToPage('letter')"
+    ></div>
+
+    <div
+        class="dot"
+        onclick="goToPage('awards')"
+    ></div>
+
+    <div
+        class="dot"
+        onclick="goToPage('gift')"
+    ></div>
+
+    <div
+        class="dot"
+        onclick="goToPage('secret')"
+    ></div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+const pages = [
+
+    "home",
+    "letter",
+    "awards",
+    "gift",
+    "secret"
+
+];
+
+
+const pageNames = {
+
+    home:"HOME",
+
+    letter:"01 / LETTER",
+
+    awards:"02 / AWARDS",
+
+    gift:"03 / GIFT",
+
+    secret:"04 / SECRET"
+
+};
+
+
+let currentPage = "home";
+
+
+function goToPage(
+    pageName,
+    backwards = false
+){
+
+    if(
+        !pages.includes(pageName)
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        pageName === currentPage
+    ){
+
+        return;
+
+    }
+
+
+    const oldPage =
+        document.getElementById(
+            currentPage
+        );
+
+
+    const newPage =
+        document.getElementById(
+            pageName
+        );
+
+
+    oldPage.classList.remove(
+        "active"
+    );
+
+
+    newPage.classList.remove(
+        "back-animation"
+    );
+
+
+    void newPage.offsetWidth;
+
+
+    newPage.classList.add(
+        "active"
+    );
+
+
+    if(backwards){
+
+        newPage.classList.add(
+            "back-animation"
+        );
+
+    }
+
+
+    currentPage =
+        pageName;
+
+
+    document.getElementById(
+        "pageIndicator"
+    ).textContent =
+        pageNames[pageName];
+
+
+    updateDots();
+
+
+    closeMenu();
+
+
+    /*
+       Change the URL hash so
+       the page can be bookmarked.
+    */
+
+    history.replaceState(
+        null,
+        "",
+        "#" + pageName
+    );
+
+}
+
+
+/* =========================================================
+   PAGE DOTS
+========================================================= */
+
+function updateDots(){
+
+    const dots =
+        document.querySelectorAll(
+            ".dot"
+        );
+
+
+    dots.forEach(
+        (dot,index)=>{
+
+            dot.classList.toggle(
+                "active",
+                pages[index] === currentPage
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+function toggleMenu(){
+
+    document
+        .getElementById("pageMenu")
+        .classList
+        .toggle("open");
+
+}
+
+
+function closeMenu(){
+
+    document
+        .getElementById("pageMenu")
+        .classList
+        .remove("open");
+
+}
+
+
+document.addEventListener(
+    "click",
+    function(event){
+
+        const menu =
+            document.getElementById(
+                "pageMenu"
+            );
+
+
+        const button =
+            document.querySelector(
+                ".menu-button"
+            );
+
+
+        if(
+            menu &&
+            !menu.contains(event.target) &&
+            button &&
+            !button.contains(event.target)
+        ){
+
+            closeMenu();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   GIFT
+========================================================= */
+
+function openGift(){
+
+    const button =
+        document.getElementById(
+            "giftButton"
+        );
+
+
+    const message =
+        document.getElementById(
+            "giftMessage"
+        );
+
+
+    const text =
+        document.getElementById(
+            "tapText"
+        );
+
+
+    button.style.display =
+        "none";
+
+
+    text.style.display =
+        "none";
+
+
+    message.classList.add(
+        "show"
+    );
+
+
+    celebrate();
+
+}
+
+
+/* =========================================================
+   SECRET
+========================================================= */
+
+function checkSecret(){
+
+    const input =
+        document
+            .getElementById(
+                "secretInput"
+            )
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const result =
+        document.getElementById(
+            "secretResult"
+        );
+
+
+    /*
+       ======================================================
+       CHANGE THIS WORD
+       ======================================================
+
+       Put your actual inside-joke nickname here.
+
+       Example:
+
+       const secret = "kutti";
+
+    */
+
+    const secret =
+        "kutti";
+
+
+    if(
+        input === secret
+    ){
+
+        result.innerHTML =
+            "🔓 ACCESS GRANTED";
+
+
+        document
+            .getElementById(
+                "finalMessage"
+            )
+            .classList
+            .add("show");
+
+
+        celebrate();
+
+    }
+
+    else{
+
+        result.textContent =
+            "❌ Nope. Think harder, detective.";
+
+    }
+
+}
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key === "Enter" &&
+            document.activeElement &&
+            document.activeElement.id ===
+            "secretInput"
+        ){
+
+            checkSecret();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+function celebrate(){
+
+    const colors = [
+
+        "#ff5fa2",
+
+        "#ffd166",
+
+        "#9b7bff",
+
+        "#66e6ff",
+
+        "#ffffff"
+
+    ];
+
+
+    for(
+        let i=0;
+        i<120;
+        i++
+    ){
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            Math.random()*100 +
+            "vw";
+
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        piece.style.animationDuration =
+            (
+                2 +
+                Math.random()*2
+            ) +
+            "s";
+
+
+        piece.style.animationDelay =
+            (
+                Math.random()*.7
+            ) +
+            "s";
+
+
+        document.body.appendChild(
+            piece
+        );
+
+
+        setTimeout(
+            ()=>piece.remove(),
+            4500
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   HASH SUPPORT
+========================================================= */
+
+function loadFromHash(){
+
+    const hash =
+        window.location.hash
+            .replace("#","");
+
+
+    if(
+        pages.includes(hash)
+    ){
+
+        currentPage =
+            hash;
+
+
+        document
+            .querySelectorAll(
+                ".page"
+            )
+            .forEach(
+                page =>
+                    page.classList
+                        .remove("active")
+            );
+
+
+        document
+            .getElementById(hash)
+            .classList
+            .add("active");
+
+
+        document.getElementById(
+            "pageIndicator"
+        ).textContent =
+            pageNames[hash];
+
+
+        updateDots();
+
+    }
+
+}
+
+
+window.addEventListener(
+    "load",
+    loadFromHash
+);
+
+
+/* =========================================================
+   KEYBOARD PAGE NAVIGATION
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        const index =
+            pages.indexOf(
+                currentPage
+            );
+
+
+        if(
+            event.key === "ArrowRight" &&
+            index < pages.length - 1
+        ){
+
+            goToPage(
+                pages[index + 1]
+            );
+
+        }
+
+
+        if(
+            event.key === "ArrowLeft" &&
+            index > 0
+        ){
+
+            goToPage(
+                pages[index - 1],
+                true
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+
